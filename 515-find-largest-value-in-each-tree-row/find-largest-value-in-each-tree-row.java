@@ -21,15 +21,15 @@ class Solution {
         if(root!=null){
             q.add(root);
         }
-        int res = root.val;
+        
         while(!q.isEmpty()){
+            int res = Integer.MIN_VALUE;
             int size = q.size();
             List<Integer> part = new ArrayList<>();
             for(int i=0;i<size;i++){
                 TreeNode curr = q.poll();
-                part.add(curr.val);
-                Collections.sort(part);
-                res = part.get(part.size()-1);
+                res = Math.max(res,curr.val);
+                
                 if(curr.right!=null){
                     q.add(curr.right);
                 }
