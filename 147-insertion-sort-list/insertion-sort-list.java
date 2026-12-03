@@ -11,17 +11,17 @@
 class Solution {
     public ListNode insertionSortList(ListNode head) {
         ListNode dummy = new ListNode(-1);
-        ListNode curr = head;
-        
-        while(curr!=null){
-            ListNode prev = dummy;
-            ListNode next = curr.next;
-            while(prev.next!=null && prev.next.val<curr.val){
-                prev = prev.next;
-            }
-            curr.next = prev.next;
-            prev.next = curr;
-            curr = next;
+        ListNode temp = dummy;
+        List<Integer> list = new ArrayList<>();
+        ListNode cur = head;
+        while(cur!=null){
+            list.add(cur.val);
+            cur = cur.next;
+        }
+        Collections.sort(list);
+        for(int i=0;i<list.size();i++){
+            temp.next = new ListNode(list.get(i));
+            temp = temp.next;
         }
         return dummy.next;
     }
