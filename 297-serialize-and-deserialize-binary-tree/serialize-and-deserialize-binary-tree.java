@@ -8,15 +8,14 @@
  * }
  */
 public class Codec {
-    int i;
+
     // Encodes a tree to a single string.
     public String serialize(TreeNode root) {
         StringBuilder sb = new StringBuilder();
         preorder(root,sb);
         return sb.toString();
     }
-
-    void preorder(TreeNode root, StringBuilder sb){
+    void preorder(TreeNode root,StringBuilder sb){
         if(root==null){
             sb.append("null,");
             return;
@@ -25,22 +24,22 @@ public class Codec {
         preorder(root.left,sb);
         preorder(root.right,sb);
     }
-
+    int idx;
     // Decodes your encoded data to tree.
     public TreeNode deserialize(String data) {
-        String s[] = data.split(",");
-        i=0;
-        return build(s);
+        String str[] = data.split(",");
+        idx = 0;
+        return build(str);
     }
-    private TreeNode build(String[] s){
-        String val = s[i];
-        i++;
+    private TreeNode build(String[] str){
+        String val = str[idx];
+        idx++;
         if(val.equals("null")){
             return null;
         }
         TreeNode root = new TreeNode(Integer.parseInt(val));
-        root.left = build(s);
-        root.right = build(s);
+        root.left = build(str);
+        root.right = build(str);
         return root;
     }
 }
