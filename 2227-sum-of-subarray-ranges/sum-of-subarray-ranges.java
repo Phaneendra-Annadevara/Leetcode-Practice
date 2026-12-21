@@ -1,0 +1,15 @@
+class Solution {
+    public long subArrayRanges(int[] nums) {
+    long ans = 0;
+        for(int i=0;i<nums.length;i++){
+            long max = nums[i];
+            long min = nums[i];
+            for(int j=i;j<nums.length;j++){
+                if(max<nums[j]) max = nums[j];
+                if(min>nums[j]) min = nums[j];
+                ans += max-min;
+            }
+        }
+        return ans;
+    }
+}
