@@ -1,19 +1,21 @@
 class Solution {
+    List<String> ans = new ArrayList<>();
+
     public List<String> generateParenthesis(int n) {
-        solve("",0,0,n);
+        solve(n,"",0,0);
         return ans;
     }
-    List<String> ans = new ArrayList<>();
-    void solve(String curr, int open, int close, int n){
-        if(curr.length()==2*n){
-            ans.add(curr);
+
+    public void solve (int n,String s,int open,int close){
+        if(s.length()==2*n){
+            ans.add(s);
             return;
         }
-        if(open<n){
-            solve(curr+"(",open+1,close,n);
-        }
-        if(open>close){
-            solve(curr+")",open,close+1,n);
-        }
+            if(open<n){
+               solve(n,s+"(",open+1,close);
+            }
+            if(open>close){
+               solve(n, s+")",open,close+1);
+            }   
     }
 }
